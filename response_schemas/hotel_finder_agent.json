@@ -1,0 +1,44 @@
+{
+  "agent_name": "Hotel Finder Agent",
+  "agent_id": "6999631ec066ed107671ac7d",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "hotels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "star_rating": {"type": "number"},
+            "review_score": {"type": "number"},
+            "distance_miles": {"type": "number"},
+            "address": {"type": "string"},
+            "nightly_rate": {"type": "number"},
+            "total_cost": {"type": "number"},
+            "amenities": {"type": "array", "items": {"type": "string"}},
+            "image_url": {"type": "string"}
+          },
+          "required": ["name", "star_rating", "review_score", "distance_miles", "address", "nightly_rate", "total_cost", "amenities", "image_url"],
+          "additionalProperties": false
+        }
+      },
+      "search_criteria": {
+        "type": "object",
+        "properties": {
+          "meeting_address": {"type": "string"},
+          "radius_miles": {"type": "number"},
+          "check_in": {"type": "string"},
+          "check_out": {"type": "string"}
+        },
+        "required": ["meeting_address", "radius_miles", "check_in", "check_out"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["hotels", "search_criteria"],
+    "additionalProperties": false
+  }
+}

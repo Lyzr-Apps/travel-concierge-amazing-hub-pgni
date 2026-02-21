@@ -1,0 +1,51 @@
+{
+  "agent_name": "Calendar Availability Agent",
+  "agent_id": "699963300fc64800c899bba4",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "available_slots": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {"type": "string"},
+            "start_time": {"type": "string"},
+            "end_time": {"type": "string"},
+            "duration_hours": {"type": "number"}
+          },
+          "required": ["date", "start_time", "end_time", "duration_hours"],
+          "additionalProperties": false
+        }
+      },
+      "travel_window": {
+        "type": "object",
+        "properties": {
+          "earliest_departure": {"type": "string"},
+          "latest_return": {"type": "string"},
+          "total_days": {"type": "number"}
+        },
+        "required": ["earliest_departure", "latest_return", "total_days"],
+        "additionalProperties": false
+      },
+      "conflicts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {"type": "string"},
+            "event": {"type": "string"},
+            "time": {"type": "string"}
+          },
+          "required": ["date", "event", "time"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["available_slots", "travel_window", "conflicts"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Trip Request", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "Travel Coordinator Manager", "nodeCategory": "agent", "agent_id": "6999634a0fc64800c899bbaf"},
+    {"id": "calendar_agent", "type": "Agent", "label": "Calendar Availability Agent", "nodeCategory": "agent", "agent_id": "699963300fc64800c899bba4"},
+    {"id": "flight_agent", "type": "Agent", "label": "Flight Search Agent", "nodeCategory": "agent", "agent_id": "6999631e72a2e3b0eaab97e2"},
+    {"id": "hotel_agent", "type": "Agent", "label": "Hotel Finder Agent", "nodeCategory": "agent", "agent_id": "6999631ec066ed107671ac7d"},
+    {"id": "output_node", "type": "Output", "label": "Top 3 Itineraries", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "calendar_agent"},
+    {"source": "manager_agent", "target": "flight_agent"},
+    {"source": "manager_agent", "target": "hotel_agent"},
+    {"source": "calendar_agent", "target": "output_node"},
+    {"source": "flight_agent", "target": "output_node"},
+    {"source": "hotel_agent", "target": "output_node"}
+  ]
+}

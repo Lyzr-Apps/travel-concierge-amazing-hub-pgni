@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "travel_coordinator_manager": {
+      "agent_id": "6999634a0fc64800c899bbaf",
+      "name": "Travel Coordinator Manager",
+      "type": "manager"
+    },
+    "calendar_availability_agent": {
+      "agent_id": "699963300fc64800c899bba4",
+      "name": "Calendar Availability Agent",
+      "type": "sub-agent"
+    },
+    "flight_search_agent": {
+      "agent_id": "6999631e72a2e3b0eaab97e2",
+      "name": "Flight Search Agent",
+      "type": "sub-agent"
+    },
+    "hotel_finder_agent": {
+      "agent_id": "6999631ec066ed107671ac7d",
+      "name": "Hotel Finder Agent",
+      "type": "sub-agent"
+    }
+  }
+}

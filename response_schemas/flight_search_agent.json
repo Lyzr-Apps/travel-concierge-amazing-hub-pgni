@@ -1,0 +1,56 @@
+{
+  "agent_name": "Flight Search Agent",
+  "agent_id": "6999631e72a2e3b0eaab97e2",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "flights": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "airline": {"type": "string"},
+            "flight_number": {"type": "string"},
+            "departure_city": {"type": "string"},
+            "arrival_city": {"type": "string"},
+            "departure_time": {"type": "string"},
+            "arrival_time": {"type": "string"},
+            "duration": {"type": "string"},
+            "layovers": {"type": "number"},
+            "price": {"type": "number"},
+            "class": {"type": "string"},
+            "return_flight": {
+              "type": "object",
+              "properties": {
+                "flight_number": {"type": "string"},
+                "departure_time": {"type": "string"},
+                "arrival_time": {"type": "string"},
+                "duration": {"type": "string"},
+                "layovers": {"type": "number"}
+              },
+              "required": ["flight_number", "departure_time", "arrival_time", "duration", "layovers"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["airline", "flight_number", "departure_city", "arrival_city", "departure_time", "arrival_time", "duration", "layovers", "price", "class", "return_flight"],
+          "additionalProperties": false
+        }
+      },
+      "search_criteria": {
+        "type": "object",
+        "properties": {
+          "origin": {"type": "string"},
+          "destination": {"type": "string"},
+          "date_range": {"type": "string"}
+        },
+        "required": ["origin", "destination", "date_range"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["flights", "search_criteria"],
+    "additionalProperties": false
+  }
+}

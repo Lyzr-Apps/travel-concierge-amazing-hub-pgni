@@ -1,0 +1,116 @@
+{
+  "agent_name": "Travel Coordinator Manager",
+  "agent_id": "6999634a0fc64800c899bbaf",
+  "description": "Orchestrates the trip planning workflow - routes trip parameters to sub-agents, aggregates calendar availability with flight and hotel options, ranks and presents top 3 combined itineraries with pricing",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "itineraries": [
+      {
+        "rank": "number",
+        "flight": {
+          "airline": "string",
+          "flight_number": "string",
+          "departure_city": "string",
+          "arrival_city": "string",
+          "departure_time": "string",
+          "arrival_time": "string",
+          "duration": "string",
+          "layovers": "number",
+          "price": "number",
+          "class": "string",
+          "return_flight": {
+            "flight_number": "string",
+            "departure_time": "string",
+            "arrival_time": "string",
+            "duration": "string",
+            "layovers": "number"
+          }
+        },
+        "hotel": {
+          "name": "string",
+          "star_rating": "number",
+          "review_score": "number",
+          "distance_miles": "number",
+          "address": "string",
+          "nightly_rate": "number",
+          "total_cost": "number",
+          "amenities": [
+            "string"
+          ]
+        },
+        "total_cost": "number",
+        "value_score": "number",
+        "recommendation": "string"
+      }
+    ],
+    "travel_window": {
+      "earliest_departure": "string",
+      "latest_return": "string",
+      "total_days": "number"
+    },
+    "calendar_conflicts": [
+      {
+        "date": "string",
+        "event": "string",
+        "time": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "itineraries": [
+      {
+        "rank": 0,
+        "flight": {
+          "airline": "sample string",
+          "flight_number": "sample string",
+          "departure_city": "sample string",
+          "arrival_city": "sample string",
+          "departure_time": "sample string",
+          "arrival_time": "sample string",
+          "duration": "sample string",
+          "layovers": 0,
+          "price": 0,
+          "class": "sample string",
+          "return_flight": {
+            "flight_number": "sample string",
+            "departure_time": "sample string",
+            "arrival_time": "sample string",
+            "duration": "sample string",
+            "layovers": 0
+          }
+        },
+        "hotel": {
+          "name": "sample string",
+          "star_rating": 0,
+          "review_score": 0,
+          "distance_miles": 0,
+          "address": "sample string",
+          "nightly_rate": 0,
+          "total_cost": 0,
+          "amenities": [
+            "sample string"
+          ]
+        },
+        "total_cost": 0,
+        "value_score": 0,
+        "recommendation": "sample string"
+      }
+    ],
+    "travel_window": {
+      "earliest_departure": "sample string",
+      "latest_return": "sample string",
+      "total_days": 0
+    },
+    "calendar_conflicts": [
+      {
+        "date": "sample string",
+        "event": "sample string",
+        "time": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}

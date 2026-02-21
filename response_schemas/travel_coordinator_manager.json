@@ -1,0 +1,96 @@
+{
+  "agent_name": "Travel Coordinator Manager",
+  "agent_id": "6999634a0fc64800c899bbaf",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "itineraries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rank": {"type": "number"},
+            "flight": {
+              "type": "object",
+              "properties": {
+                "airline": {"type": "string"},
+                "flight_number": {"type": "string"},
+                "departure_city": {"type": "string"},
+                "arrival_city": {"type": "string"},
+                "departure_time": {"type": "string"},
+                "arrival_time": {"type": "string"},
+                "duration": {"type": "string"},
+                "layovers": {"type": "number"},
+                "price": {"type": "number"},
+                "class": {"type": "string"},
+                "return_flight": {
+                  "type": "object",
+                  "properties": {
+                    "flight_number": {"type": "string"},
+                    "departure_time": {"type": "string"},
+                    "arrival_time": {"type": "string"},
+                    "duration": {"type": "string"},
+                    "layovers": {"type": "number"}
+                  },
+                  "required": ["flight_number", "departure_time", "arrival_time", "duration", "layovers"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["airline", "flight_number", "departure_city", "arrival_city", "departure_time", "arrival_time", "duration", "layovers", "price", "class", "return_flight"],
+              "additionalProperties": false
+            },
+            "hotel": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string"},
+                "star_rating": {"type": "number"},
+                "review_score": {"type": "number"},
+                "distance_miles": {"type": "number"},
+                "address": {"type": "string"},
+                "nightly_rate": {"type": "number"},
+                "total_cost": {"type": "number"},
+                "amenities": {"type": "array", "items": {"type": "string"}}
+              },
+              "required": ["name", "star_rating", "review_score", "distance_miles", "address", "nightly_rate", "total_cost", "amenities"],
+              "additionalProperties": false
+            },
+            "total_cost": {"type": "number"},
+            "value_score": {"type": "number"},
+            "recommendation": {"type": "string"}
+          },
+          "required": ["rank", "flight", "hotel", "total_cost", "value_score", "recommendation"],
+          "additionalProperties": false
+        }
+      },
+      "travel_window": {
+        "type": "object",
+        "properties": {
+          "earliest_departure": {"type": "string"},
+          "latest_return": {"type": "string"},
+          "total_days": {"type": "number"}
+        },
+        "required": ["earliest_departure", "latest_return", "total_days"],
+        "additionalProperties": false
+      },
+      "calendar_conflicts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {"type": "string"},
+            "event": {"type": "string"},
+            "time": {"type": "string"}
+          },
+          "required": ["date", "event", "time"],
+          "additionalProperties": false
+        }
+      },
+      "summary": {"type": "string"}
+    },
+    "required": ["itineraries", "travel_window", "calendar_conflicts", "summary"],
+    "additionalProperties": false
+  }
+}
